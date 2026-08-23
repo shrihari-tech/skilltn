@@ -5,6 +5,10 @@ import Courses from "@/components/courses";
 import Stats from "@/components/stats";
 import CTA from "@/components/cta";
 import Footer from "@/components/footer";
+import StudentProcess from "@/components/students";
+import Achievements from "@/components/achevements";
+import Reels from "@/components/reels";
+import Contact from "@/components/contact";
 
 export default function Home() {
   return (
@@ -13,9 +17,13 @@ export default function Home() {
       <main>
         <Hero />
         <Features />
+        <Reels/>
         <Courses />
+        <StudentProcess />
+        <Achievements />
         <Stats />
         <CTA />
+        <Contact />
       </main>
       <Footer />
     </div>

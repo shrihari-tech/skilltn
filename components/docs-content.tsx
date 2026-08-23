@@ -11,7 +11,7 @@ const sections: DocSection[] = [
     content: (
       <>
         <p className="mb-4 leading-7 text-zinc-600 dark:text-zinc-400">
-          Welcome to the <strong className="text-zinc-900 dark:text-zinc-100">TNSkill</strong> documentation.
+          Welcome to the <strong className="text-zinc-900 dark:text-zinc-100">Skill Tamil Nadu</strong> documentation.
           This guide will help you understand the project architecture, set up your development environment,
           and get started building features.
         </p>
@@ -33,7 +33,7 @@ const sections: DocSection[] = [
         </p>
         <pre className="mb-4 overflow-x-auto rounded-lg bg-zinc-900 p-4 text-sm text-zinc-100 dark:bg-zinc-800">
           <code>{`git clone <repo-url>
-cd tnskill
+cd skill-tamil-nadu
 npm install`}</code>
         </pre>
         <p className="leading-7 text-zinc-600 dark:text-zinc-400">
@@ -70,7 +70,7 @@ npm install`}</code>
           The project follows the Next.js App Router convention:
         </p>
         <pre className="mb-4 overflow-x-auto rounded-lg bg-zinc-900 p-4 text-sm text-zinc-100 dark:bg-zinc-800">
-          <code>{`tnskill/
+          <code>{`skill-tamil-nadu/
 ├── app/              # App Router pages & layouts
 │   ├── layout.tsx    # Root layout
 │   ├── page.tsx      # Home page

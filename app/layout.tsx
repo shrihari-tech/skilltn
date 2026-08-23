@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TNSkill — Career Guidance for IT & Non-IT Courses",
-  description: "Discover the right career path with TNSkill. Expert guidance for IT and Non-IT courses to help you build a successful future.",
+  title: "Skill Tamil Nadu — Career Guidance for IT & Non-IT Courses",
+  description: "Discover the right career path with Skill Tamil Nadu. Expert guidance for IT and Non-IT courses to help you build a successful future.",
 };
 
 export default function RootLayout({

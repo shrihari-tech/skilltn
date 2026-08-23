@@ -43,7 +43,7 @@ export default function Footer() {
                 </svg>
               </div>
               <span className="text-lg font-bold text-foreground">
-                TN<span className="gradient-text">Skill</span>
+                Skill <span className="gradient-text">Tamil Nadu</span>
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-6 text-text-secondary">
@@ -75,7 +75,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
           <p className="text-sm text-text-secondary">
-            &copy; {new Date().getFullYear()} TNSkill. All rights reserved.
+            &copy; {new Date().getFullYear()} Skill Tamil Nadu. All rights reserved.
           </p>
           <div className="flex gap-4">
             <a href="#" className="text-text-secondary transition-colors hover:text-foreground">

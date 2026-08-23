@@ -14,7 +14,7 @@ export default function CTA() {
             </h2>
             <p className="mx-auto mb-8 max-w-xl text-text-secondary">
               Join thousands of students who have already discovered their perfect
-              career with TNSkill. Start your journey today — it&apos;s free.
+              career with Skill Tamil Nadu. Start your journey today — it&apos;s free.
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
