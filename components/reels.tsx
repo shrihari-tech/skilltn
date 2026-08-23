@@ -150,6 +150,16 @@
 
 import { useEffect, useState } from "react";
 
+declare global {
+  interface Window {
+    instgrm?: {
+      Embeds: {
+        process: () => void;
+      };
+    };
+  }
+}
+
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyHmhlE60dqPCz63lfLV1PqeIhAYKLlWPt3fvrzv3zvEq06L5jqBZuXEhjDYeWvnVvupA/exec";
 
