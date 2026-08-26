@@ -17,14 +17,16 @@ export default function Navbar() {
     <header className="fixed top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent-light to-accent">
+          {/* <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent-light to-accent">
             <svg className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 9.96 15.66m-5.7-.814a48.668 48.668 0 0 0-1.632 5.848m9.336-9.336a48.668 48.668 0 0 0-5.848-1.632m5.848 1.632a48.668 48.668 0 0 1 5.848 1.632m-9.336 9.336a48.668 48.668 0 0 0 1.632-5.848" />
             </svg>
-          </div>
-          <span className="text-lg font-bold text-foreground">
-            TN<span className="gradient-text">Skill</span>
-          </span>
+          </div> */}
+          {/* <span className="text-lg font-bold text-foreground"> */}
+           <img src="/images/logo.jpeg" alt="TN Skill" className="h-12 w-12" />
+            {/* Skill<span className="gradient-text">Tamil Nadu</span> */}
+          {/* </span> */}
+         
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -47,7 +49,7 @@ export default function Navbar() {
             Documentation
           </Link>
           <Link
-            href="#courses"
+            href="/register"
             className="rounded-lg bg-gradient-to-r from-accent to-gradient-end px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             Get Started
@@ -91,10 +93,11 @@ export default function Navbar() {
                 Documentation
               </Link>
               <Link
-                href="#courses"
+                href="/register"
+                onClick={() => setMobileOpen(false)}
                 className="rounded-lg bg-gradient-to-r from-accent to-gradient-end px-4 py-2 text-center text-sm font-semibold text-white"
               >
-                Get Started
+                Register
               </Link>
             </div>
           </nav>
