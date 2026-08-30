@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyrujG8NmMvKklMuJQjhxN0zd8VbwjAo4i_CL2Zh9yY2zu6qRoFp7Sa-grjRsj6us4LQA/exec";
@@ -347,9 +348,22 @@ export default function RegisterPage() {
 
           </div>
 
+            <p className="text-sm text-text-secondary">
+              Already having account ?
+            </p>
+
+            <Link
+              href="/login"
+              className="mt-2 inline-block text-sm font-semibold text-accent hover:underline"
+            >
+              Login →
+            </Link>
+
           <p className="mt-6 text-center text-sm text-text-secondary">
             Skill Tamil Nadu — Skills for Success, Careers for Life.
           </p>
+
+           
 
         </div>
 
