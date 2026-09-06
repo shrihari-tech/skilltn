@@ -116,7 +116,7 @@ export default function StudentProcess() {
             <div className="group relative overflow-hidden rounded-3xl border border-border bg-surface/50 p-2 shadow-2xl backdrop-blur-sm">
               <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
                 <Image
-                  src="/images/student-orientation.jpg"
+                  src="/images/student-orientation.jpeg"
                   alt="Students attending an industrial orientation program"
                   fill
                   priority
