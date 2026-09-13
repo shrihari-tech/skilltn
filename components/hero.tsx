@@ -239,7 +239,7 @@ export default function Hero() {
           <div className="h-8 w-px bg-border" />
 
           <div className="text-center">
-            <div className="text-3xl font-bold text-foreground">10K+</div>
+            <div className="text-3xl font-bold text-foreground">15K+</div>
             <div className="mt-1 text-sm">Students Guided</div>
           </div>
 

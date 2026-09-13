@@ -70,7 +70,7 @@ const achievements = [
     ),
   },
   {
-    value: "20K+",
+    value: "15K+",
     label: "Students Reached",
     description: "Students empowered with career and industry awareness.",
     gradient: "from-amber-500 to-orange-600",

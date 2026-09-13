@@ -5,7 +5,7 @@ const stats = [
     description: "Across IT and Non-IT domains",
   },
   {
-    value: "10,000+",
+    value: "15,000+",
     label: "Students Guided",
     description: "And counting every day",
   },
@@ -15,7 +15,7 @@ const stats = [
     description: "Students placed in careers",
   },
   {
-    value: "200+",
+    value: "300+",
     label: "Industry Partners",
     description: "For placements & internships",
   },
