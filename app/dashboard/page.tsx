@@ -673,6 +673,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { generateCertificate } from "@/lib/certificate";
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyrujG8NmMvKklMuJQjhxN0zd8VbwjAo4i_CL2Zh9yY2zu6qRoFp7Sa-grjRsj6us4LQA/exec";
@@ -729,6 +730,9 @@ export default function Dashboard() {
 
   const [result, setResult] =
     useState<Result | null>(null);
+
+  const [downloadingCertificate, setDownloadingCertificate] =
+    useState(false);
 
 
   /* =====================================================
@@ -1045,6 +1049,42 @@ export default function Dashboard() {
 
 
   /* =====================================================
+     DOWNLOAD CERTIFICATE
+  ===================================================== */
+
+  async function downloadCertificate() {
+
+    if (!user) return;
+
+    setDownloadingCertificate(true);
+
+    try {
+
+      await generateCertificate(user.name);
+
+    } catch (error) {
+
+      console.error("Certificate generation error:", error);
+
+      alert("Failed to generate certificate. Please try again.");
+
+    } finally {
+
+      setDownloadingCertificate(false);
+
+    }
+
+  }
+
+
+  /* =====================================================
+     CHECK IF ALL TESTS COMPLETED
+  ===================================================== */
+
+  const allTestsCompleted = tests.length > 0 && results.length === tests.length;
+
+
+  /* =====================================================
      LOADING
   ===================================================== */
 
@@ -1276,12 +1316,48 @@ export default function Dashboard() {
           </div>
 
 
-          <button
-            onClick={logout}
-            className="rounded-xl border border-border px-5 py-2.5 text-sm font-medium transition hover:bg-surface-light"
-          >
-            Logout
-          </button>
+          <div className="flex items-center gap-3">
+
+            {allTestsCompleted && (
+              <button
+                onClick={downloadCertificate}
+                disabled={downloadingCertificate}
+                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-gradient-end px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {downloadingCertificate ? (
+                  <>
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={2}
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"
+                      />
+                    </svg>
+                    Download Certificate
+                  </>
+                )}
+              </button>
+            )}
+
+            <button
+              onClick={logout}
+              className="rounded-xl border border-border px-5 py-2.5 text-sm font-medium transition hover:bg-surface-light"
+            >
+              Logout
+            </button>
+
+          </div>
 
         </div>
 

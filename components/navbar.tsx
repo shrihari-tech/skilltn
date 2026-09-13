@@ -52,7 +52,7 @@ export default function Navbar() {
             href="/register"
             className="rounded-lg bg-gradient-to-r from-accent to-gradient-end px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
-            Get Started
+            Get Free Certficate
           </Link>
         </div>
 
