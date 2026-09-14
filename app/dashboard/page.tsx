@@ -1081,7 +1081,8 @@ export default function Dashboard() {
      CHECK IF ALL TESTS COMPLETED
   ===================================================== */
 
-  const allTestsCompleted = tests.length > 0 && results.length === tests.length;
+  const completedTestIds = new Set(results.map(r => r.testId));
+  const allTestsCompleted = tests.length > 0 && tests.every(test => completedTestIds.has(test.id));
 
 
   /* =====================================================

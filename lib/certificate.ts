@@ -25,8 +25,8 @@ export async function generateCertificate(studentName: string): Promise<void> {
         // Add student name overlay
         // Adjust these coordinates based on where the empty space is in your certificate
         const nameX = 148; // Center horizontally (297 / 2)
-        const nameY = 120; // Adjust this Y position to match the empty space
-        const fontSize = 28;
+        const nameY = 105; // Adjusted Y position for better alignment
+        const fontSize = 32; // Increased font size for better visibility
         
         pdf.setFontSize(fontSize);
         pdf.setTextColor(0, 0, 0); // Black color
@@ -34,18 +34,7 @@ export async function generateCertificate(studentName: string): Promise<void> {
         
         // Center the text
         const textWidth = pdf.getTextWidth(studentName);
-        pdf.text(studentName, nameX - textWidth / 2, nameY, { align: 'center' });
-
-        // Add date
-        const date = new Date().toLocaleDateString('en-IN', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
-        });
-        
-        pdf.setFontSize(14);
-        pdf.setFont('helvetica', 'normal');
-        pdf.text(date, nameX, nameY + 20, { align: 'center' });
+        pdf.text(studentName, nameX, nameY, { align: 'center' });
 
         // Save the PDF
         pdf.save(`Certificate_${studentName.replace(/\s+/g, '_')}.pdf`);
