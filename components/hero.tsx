@@ -194,10 +194,10 @@ export default function Hero() {
         {/* Description */}
         <p className="mx-auto mb-10 max-w-4xl text-lg leading-8 text-text-secondary sm:text-xl">
           <span className="mt-2 block lg:whitespace-nowrap">
-            Don't Buy a Career. Build One Through Knowledge, Exploration and Skills.
+            Don&apos;t Buy a Career. Build One Through Knowledge, Exploration and Skills.
           </span>
           <span className="mx-auto mt-2 block max-w-2xl">
-            Don't choose a course because someone is selling it. Choose a career because you have explored it, understood it, and discovered your passion for it.
+            Don&apos;t choose a course because someone is selling it. Choose a career because you have explored it, understood it, and discovered your passion for it.
           </span>
         </p>
 
