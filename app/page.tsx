@@ -9,10 +9,12 @@ import StudentProcess from "@/components/students";
 import Achievements from "@/components/achevements";
 import Reels from "@/components/reels";
 import Contact from "@/components/contact";
+import PosterPopup from "@/components/poster-popup";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <PosterPopup />
       <Navbar />
       <main>
         <Hero />
