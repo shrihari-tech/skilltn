@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 // const features = [
 //   {
 //     icon: (
@@ -250,29 +252,14 @@ export default function Features() {
             </div>
 
             {/* Visual */}
-            <div className="relative hidden h-64 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-violet-500/20 via-indigo-500/10 to-transparent lg:block">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative h-40 w-40 rounded-full border border-violet-400/30">
-                  <div className="absolute inset-5 rounded-full border border-indigo-400/30" />
-                  <div className="absolute inset-10 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 opacity-80 blur-sm" />
-
-                  <div className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-xl">
-                    <svg
-                      className="h-8 w-8"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={1.5}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M12 6v12m-6-6h12"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
+            <div className="relative hidden h-64 overflow-hidden rounded-2xl border border-border lg:block">
+              <Image
+                src="/images/plus_image.png"
+                alt="Students preparing for successful careers"
+                fill
+                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 42vw, 100vw"
+                className="object-cover"
+              />
             </div>
 
           </div>

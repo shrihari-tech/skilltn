@@ -805,6 +805,8 @@ export default function Dashboard() {
       const resultsData =
         await resultsResponse.json();
 
+      console.log("Tests fetched:", testsData);
+      console.log("Results fetched:", resultsData);
 
       if (testsData.success) {
 

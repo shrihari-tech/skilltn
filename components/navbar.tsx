@@ -116,7 +116,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Courses", href: "#courses" },
   { label: "Features", href: "#features" },
-  { label: "Docs", href: "/docs" },
+  // { label: "Docs", href: "/docs" },
 ];
 
 export default function Navbar() {
@@ -132,7 +132,7 @@ export default function Navbar() {
           <img
             src="/images/logo.jpeg"
             alt="TN Skill"
-            className="h-12 w-12"
+            className="h-16 w-16"
           />
         </Link>
 
@@ -142,7 +142,7 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
+              className="rounded-md px-3 py-2 text-base font-medium text-text-secondary transition-colors hover:text-foreground"
             >
               {link.label}
             </Link>
@@ -160,12 +160,12 @@ export default function Navbar() {
           >
             <button
               type="button"
-              className="flex items-center gap-1 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-light"
+              className="flex items-center gap-1 rounded-lg border border-border px-4 py-2 text-base font-medium text-foreground transition-colors hover:bg-surface-light"
             >
               Contact Us
 
               <svg
-                className={`h-4 w-4 transition-transform duration-200 ${
+                className={`h-5 w-5 transition-transform duration-200 ${
                   contactOpen ? "rotate-180" : ""
                 }`}
                 fill="none"
@@ -222,7 +222,7 @@ export default function Navbar() {
           {/* Get Free Certificate */}
           <Link
             href="/register"
-            className="rounded-lg bg-gradient-to-r from-accent to-gradient-end px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="rounded-lg bg-gradient-to-r from-accent to-gradient-end px-4 py-2 text-base font-semibold text-white transition-opacity hover:opacity-90"
           >
             Get Free Certificate
           </Link>
@@ -238,7 +238,7 @@ export default function Navbar() {
         >
           {mobileOpen ? (
             <svg
-              className="h-6 w-6"
+              className="h-7 w-7"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.5}
@@ -252,7 +252,7 @@ export default function Navbar() {
             </svg>
           ) : (
             <svg
-              className="h-6 w-6"
+              className="h-7 w-7"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.5}
@@ -279,7 +279,7 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-light hover:text-foreground"
+                className="rounded-md px-3 py-2 text-base font-medium text-text-secondary transition-colors hover:bg-surface-light hover:text-foreground"
               >
                 {link.label}
               </Link>
@@ -291,12 +291,12 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setContactOpen(!contactOpen)}
-                className="flex w-full items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-light"
+                className="flex w-full items-center justify-between rounded-md px-3 py-2 text-base font-medium text-foreground transition-colors hover:bg-surface-light"
               >
                 <span>Contact Us</span>
 
                 <svg
-                  className={`h-4 w-4 transition-transform duration-200 ${
+                  className={`h-5 w-5 transition-transform duration-200 ${
                     contactOpen ? "rotate-180" : ""
                   }`}
                   fill="none"
@@ -359,7 +359,7 @@ export default function Navbar() {
               <Link
                 href="/register"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-lg bg-gradient-to-r from-accent to-gradient-end px-4 py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                className="block rounded-lg bg-gradient-to-r from-accent to-gradient-end px-4 py-2.5 text-center text-base font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Get Free Certificate
               </Link>

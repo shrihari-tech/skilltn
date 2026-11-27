@@ -124,7 +124,7 @@ export default function UIComponentsPage() {
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
-              { label: "Docs", href: "/docs" },
+              // { label: "Docs", href: "/docs" },
               { label: "UI Components" },
             ]}
           />

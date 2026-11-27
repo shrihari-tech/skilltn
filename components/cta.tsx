@@ -26,12 +26,12 @@ export default function CTA() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                 </svg>
               </Link>
-              <Link
+              {/* <Link
                 href="/docs"
                 className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-surface/50 px-8 text-base font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-surface-light"
               >
                 Read the Docs
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>
