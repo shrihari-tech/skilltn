@@ -1407,141 +1407,9 @@ export default function Dashboard() {
         )}
 
 
-        {/* TESTS */}
-
-        <section>
-
-          <div className="mb-6">
-
-            <h2 className="text-2xl font-bold">
-              Available Tests
-            </h2>
-
-            <p className="mt-1 text-sm text-text-secondary">
-              Choose a test and evaluate your knowledge.
-            </p>
-
-            <p className="mt-1 text-sm text-text-secondary">
-              Take Aptitude and any one technical quiz to get Certificate
-            </p>
-
-          </div>
-
-
-          {tests.length === 0 ? (
-
-            <div className="rounded-2xl border border-border bg-surface/50 p-10 text-center">
-
-              <p className="text-text-secondary">
-                No tests are available right now.
-              </p>
-
-            </div>
-
-          ) : (
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-              {tests.map((test) => {
-
-                const previousResult =
-                  results.find(
-                    (r) =>
-                      r.testId === test.id
-                  );
-
-
-                return (
-
-                  <div
-                    key={test.id}
-                    className="group rounded-2xl border border-border bg-surface/50 p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-accent/40"
-                  >
-
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
-
-                      <svg
-                        className="h-6 w-6"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={1.5}
-                      >
-
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-
-                      </svg>
-
-                    </div>
-
-
-                    <h3 className="text-xl font-semibold">
-                      {test.name}
-                    </h3>
-
-
-                    <p className="mt-2 text-sm text-text-secondary">
-                      {test.questions.length} questions
-                    </p>
-
-
-                    {previousResult && (
-
-                      <div className="mt-4 rounded-xl bg-background/60 p-3">
-
-                        <div className="flex items-center justify-between">
-
-                          <span className="text-sm text-text-secondary">
-                            Previous Score
-                          </span>
-
-                          <span className="font-bold text-accent">
-
-                            {previousResult.score}/
-                            {previousResult.total}
-
-                          </span>
-
-                        </div>
-
-                      </div>
-
-                    )}
-
-
-                    <button
-                      onClick={() =>
-                        startTest(test)
-                      }
-                      className="mt-6 w-full rounded-xl bg-gradient-to-r from-accent to-gradient-end px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-                    >
-
-                      {previousResult
-                        ? "Retake Test"
-                        : "Start Test"}
-
-                    </button>
-
-                  </div>
-
-                );
-
-              })}
-
-            </div>
-
-          )}
-
-        </section>
-
-
         {/* RESULTS */}
 
-        <section className="mt-16">
+        <section className="mb-16">
 
           <div className="mb-6">
 
@@ -1684,6 +1552,137 @@ export default function Dashboard() {
 
         </section>
 
+
+        {/* TESTS */}
+
+        <section>
+
+          <div className="mb-6">
+
+            <h2 className="text-2xl font-bold">
+              Available Tests
+            </h2>
+
+            <p className="mt-1 text-sm text-text-secondary">
+              Choose a test and evaluate your knowledge.
+            </p>
+
+            <p className="mt-1 text-sm text-text-secondary">
+              Take Aptitude and any one technical quiz to get Certificate
+            </p>
+
+          </div>
+
+
+          {tests.length === 0 ? (
+
+            <div className="rounded-2xl border border-border bg-surface/50 p-10 text-center">
+
+              <p className="text-text-secondary">
+                No tests are available right now.
+              </p>
+
+            </div>
+
+          ) : (
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+              {tests.map((test) => {
+
+                const previousResult =
+                  results.find(
+                    (r) =>
+                      r.testId === test.id
+                  );
+
+
+                return (
+
+                  <div
+                    key={test.id}
+                    className="group rounded-2xl border border-border bg-surface/50 p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-accent/40"
+                  >
+
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
+
+                      <svg
+                        className="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                      >
+
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+
+                      </svg>
+
+                    </div>
+
+
+                    <h3 className="text-xl font-semibold">
+                      {test.name}
+                    </h3>
+
+
+                    <p className="mt-2 text-sm text-text-secondary">
+                      {test.questions.length} questions
+                    </p>
+
+
+                    {previousResult && (
+
+                      <div className="mt-4 rounded-xl bg-background/60 p-3">
+
+                        <div className="flex items-center justify-between">
+
+                          <span className="text-sm text-text-secondary">
+                            Previous Score
+                          </span>
+
+                          <span className="font-bold text-accent">
+
+                            {previousResult.score}/
+                            {previousResult.total}
+
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    )}
+
+
+                    <button
+                      onClick={() =>
+                        startTest(test)
+                      }
+                      className="mt-6 w-full rounded-xl bg-gradient-to-r from-accent to-gradient-end px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+                    >
+
+                      {previousResult
+                        ? "Retake Test"
+                        : "Start Test"}
+
+                    </button>
+
+                  </div>
+
+                );
+
+              })}
+
+            </div>
+
+          )}
+
+        </section>
       </div>
 
     </main>

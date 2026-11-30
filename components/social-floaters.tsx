@@ -1,6 +1,35 @@
+import Link from "next/link";
+
 export default function SocialFloaters() {
   return (
     <div className="fixed bottom-6 right-5 z-[60] flex flex-col gap-3">
+      <Link
+        href="/register"
+        aria-label="Get a free certificate"
+        title="Get Free Certificate"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-accent to-gradient-end text-white shadow-lg transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        <svg
+          aria-hidden="true"
+          className="h-7 w-7"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={1.8}
+        >
+          <circle cx="12" cy="10.5" r="5.25" />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="m8.25 14.25-1.5 7.125L12 18.75l5.25 2.625-1.5-7.125"
+          />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="m10.5 10.5 1.125 1.125L13.5 9.75"
+          />
+        </svg>
+      </Link>
       <a
         href="https://www.instagram.com/skilltamilnadu/"
         target="_blank"
