@@ -1079,12 +1079,19 @@ export default function Dashboard() {
   }
 
 
-  /* =====================================================
-     CHECK IF ALL TESTS COMPLETED
-  ===================================================== */
-
-  const completedTestIds = new Set(results.map(r => r.testId));
-  const allTestsCompleted = tests.length > 0 && tests.every(test => completedTestIds.has(test.id));
+  const completedTestIds = new Set(results.map((testResult) => testResult.testId));
+  const hasCompletedAptitudeTest = tests.some(
+    (test) =>
+      test.name.toLowerCase().includes("aptitude") &&
+      completedTestIds.has(test.id)
+  );
+  const qualifyingTechnicalTest = hasCompletedAptitudeTest
+    ? tests.find(
+        (test) =>
+          !test.name.toLowerCase().includes("aptitude") &&
+          completedTestIds.has(test.id)
+      )
+    : undefined;
 
 
   /* =====================================================
@@ -1319,39 +1326,7 @@ export default function Dashboard() {
           </div>
 
 
-          <div className="flex items-center gap-3">
-
-            {allTestsCompleted && (
-              <button
-                onClick={downloadCertificate}
-                disabled={downloadingCertificate}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-gradient-end px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {downloadingCertificate ? (
-                  <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <svg
-                      className="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth={2}
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"
-                      />
-                    </svg>
-                    Download Certificate
-                  </>
-                )}
-              </button>
-            )}
+          <div className="flex flex-col items-end gap-3">
 
             <button
               onClick={logout}
@@ -1359,6 +1334,18 @@ export default function Dashboard() {
             >
               Logout
             </button>
+
+            {qualifyingTechnicalTest && (
+              <button
+                onClick={downloadCertificate}
+                disabled={downloadingCertificate}
+                className="rounded-xl border border-accent px-5 py-2.5 text-sm font-semibold text-accent transition hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {downloadingCertificate
+                  ? "Generating..."
+                  : "Download Certificate"}
+              </button>
+            )}
 
           </div>
 
@@ -1432,6 +1419,10 @@ export default function Dashboard() {
 
             <p className="mt-1 text-sm text-text-secondary">
               Choose a test and evaluate your knowledge.
+            </p>
+
+            <p className="mt-1 text-sm text-text-secondary">
+              Take Aptitude and any one technical quiz to get Certificate
             </p>
 
           </div>
