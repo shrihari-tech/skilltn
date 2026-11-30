@@ -22,18 +22,22 @@ export async function generateCertificate(studentName: string): Promise<void> {
         
         pdf.addImage(img, 'PNG', 0, 0, pageWidth, pageHeight);
 
-        // Add student name overlay
-        // Adjust these coordinates based on where the empty space is in your certificate
-        const nameX = 148; // Center horizontally (297 / 2)
-        const nameY = 105; // Adjusted Y position for better alignment
-        const fontSize = 32; // Increased font size for better visibility
-        
-        pdf.setFontSize(fontSize);
+        // Add student name overlay, centered over the certificate's name line
+        const nameX = pageWidth * 0.614;
+        const nameY = 105;
+        const maxNameWidth = pageWidth * 0.46;
+        const maxFontSize = 32;
+
+        pdf.setFontSize(maxFontSize);
         pdf.setTextColor(0, 0, 0); // Black color
         pdf.setFont('helvetica', 'bold');
-        
-        // Center the text
+
         const textWidth = pdf.getTextWidth(studentName);
+        const fontSize = Math.min(
+          maxFontSize,
+          (maxFontSize * maxNameWidth) / textWidth
+        );
+        pdf.setFontSize(fontSize);
         pdf.text(studentName, nameX, nameY, { align: 'center' });
 
         // Save the PDF
